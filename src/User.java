@@ -4,15 +4,17 @@ public class User
     public String c_nam;
     public String address;
 
-    public User(int i, String n){
+    public User(String n, int i)
+    {
         c_id = i;
-        if(n.length() < 0 || n.length() > 100) // Testing length
+
+        if(n.length() > 100)
         {
-            return; //If string is invalid, we dont try to store it
+            return;
         }
+
         c_nam = n;
     }
-
     public void setC_nam(String n)
     {
         if(n.length() < 0)

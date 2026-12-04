@@ -7,12 +7,13 @@ public class Main
         User u3 = new User("Carl", 30);
 
         UserList list = new UserList();
+
         list.add(u1);
         list.add(u2);
         list.add(u3);
 
-        System.out.println(list.getu(new User("Bob", 11)));
+        System.out.println(list.getu());
 
-        Persister.s(list);
+        Persister.s(list.getu());
     }
 }
