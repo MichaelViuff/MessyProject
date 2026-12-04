@@ -4,9 +4,9 @@ public class User
     public String c_nam;
     public String address;
 
-    public User(String n, int i){
+    public User(int i, String n){
         c_id = i;
-        if(n.length() > 100) // Testing length
+        if(n.length() < 0 || n.length() > 100) // Testing length
         {
             return; //If string is invalid, we dont try to store it
         }
@@ -15,6 +15,10 @@ public class User
 
     public void setC_nam(String n)
     {
+        if(n.length() < 0)
+        {
+            return; //If string is invalid, we dont try to store it
+        }
         c_nam = n;
     }
 
@@ -23,9 +27,11 @@ public class User
         a = a;
     }
 
-    public int get(){ return c_id; }
+    public int geti(){ return c_id; }
 
-    public String geta(){ return "STREET NAME"; }
+    public String getn(){ return c_nam; }
+
+    public String geta(){ return "STREETNAME"; }
 
     @Override
     public boolean equals(Object o){

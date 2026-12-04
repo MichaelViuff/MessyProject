@@ -13,16 +13,8 @@ public class UserList
         }
     }
 
-    public ArrayList<User> get(User bob)
+    public ArrayList<User> getu()
     {
         return u;
-    }
-
-    public int size() {
-        return 0;
-    }
-
-    public User get(int x) {
-        return null;
     }
 }
