@@ -2,18 +2,18 @@ public class Main
 {
     public static void main(String[] args)
     {
-        User u1 = new User("Bob", 10);
-        User u2 = new User("Alice", 20);
-        User u3 = new User("Carl", 30);
+        User user1 = new User("Bob", 10);
+        User user2 = new User("Alice", 20);
+        User user3 = new User("Carl", 30);
 
-        UserList list = new UserList();
+        UserList userList = new UserList();
 
-        list.add(u1);
-        list.add(u2);
-        list.add(u3);
+        userList.add(user1);
+        userList.add(user2);
+        userList.add(user3);
 
-        System.out.println(list.getu());
+        System.out.println(userList.getUsers());
 
-        Persister.s(list.getu());
+        Persister.save(userList.getUsers());
     }
 }

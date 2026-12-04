@@ -5,23 +5,25 @@ import java.util.ArrayList;
 
 public class Persister
 {
-    public static void s(ArrayList<User> users)
+    public static void save(ArrayList<User> users)
     {
         try
         {
-            BufferedWriter bw =
+            BufferedWriter writer =
                     new BufferedWriter(
                             new FileWriter("users.txt"));
 
-            for (int x = 0; x < users.size(); x++)
+            for (int index = 0; index < users.size(); index++)
             {
-                bw.write(users.get(x).getn());
-                bw.write(" ");
-                bw.write(String.valueOf(users.get(x).geti()));
-                bw.newLine();
+                writer.write(users.get(index).getName());
+                writer.write(" ");
+                writer.write(
+                        String.valueOf(
+                                users.get(index).getId()));
+                writer.newLine();
             }
 
-            bw.close();
+            writer.close();
         }
         catch (IOException e)
         {

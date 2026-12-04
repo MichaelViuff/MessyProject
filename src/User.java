@@ -1,47 +1,47 @@
 public class User
 {
-    public int c_id;
-    public String c_nam;
+    public int id;
+    public String name;
     public String address;
 
-    public User(String n, int i)
+    public User(String name, int id)
     {
-        c_id = i;
+        this.id = id;
 
-        if (n == null || n.length() > 100)
+        if (name == null || name.length() > 100)
         {
             return;
         }
 
-        c_nam = n;
+        this.name = name;
     }
 
-    public void setC_nam(String n)
+    public void setName(String name)
     {
-        if (n == null || n.length() > 100)
+        if (name == null || name.length() > 100)
         {
             return;
         }
 
-        c_nam = n;
+        this.name = name;
     }
 
-    public void setA(String address)
+    public void setAddress(String address)
     {
         this.address = address;
     }
 
-    public int geti()
+    public int getId()
     {
-        return c_id;
+        return id;
     }
 
-    public String getn()
+    public String getName()
     {
-        return c_nam;
+        return name;
     }
 
-    public String geta()
+    public String getAddress()
     {
         return address;
     }
@@ -49,10 +49,10 @@ public class User
     @Override
     public boolean equals(Object o)
     {
-        if (o instanceof User u)
+        if (o instanceof User user)
         {
-            return c_nam != null &&
-                    c_nam.equals(u.c_nam);
+            return name != null &&
+                    name.equals(user.name);
         }
 
         return false;
