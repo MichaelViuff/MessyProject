@@ -10,11 +10,12 @@ public class Persister
         try
         {
             BufferedWriter bw =
-                    new BufferedWriter(new FileWriter("users.txt"));
+                    new BufferedWriter(
+                            new FileWriter("users.txt"));
 
             for (int x = 0; x < users.size(); x++)
             {
-                bw.write(users.get(x).c_nam);
+                bw.write(users.get(x).getn());
                 bw.write(" ");
                 bw.write(String.valueOf(users.get(x).geti()));
                 bw.newLine();
