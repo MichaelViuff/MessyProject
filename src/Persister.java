@@ -5,29 +5,27 @@ import java.util.ArrayList;
 
 public class Persister
 {
+    private static final String FILE_NAME = "users.txt";
+
     public static void save(ArrayList<User> users)
     {
-        try
+        try (BufferedWriter writer =
+                     new BufferedWriter(
+                             new FileWriter(FILE_NAME)))
         {
-            BufferedWriter writer =
-                    new BufferedWriter(
-                            new FileWriter("users.txt"));
-
-            for (int index = 0; index < users.size(); index++)
+            for (User user : users)
             {
-                writer.write(users.get(index).getName());
+                writer.write(user.getName());
                 writer.write(" ");
-                writer.write(
-                        String.valueOf(
-                                users.get(index).getId()));
+                writer.write(String.valueOf(user.getId()));
                 writer.newLine();
             }
-
-            writer.close();
         }
         catch (IOException e)
         {
-            System.out.println("Fejl ved skrivning til fil");
+            System.out.println(
+                    "Kunne ikke gemme brugere: "
+                            + e.getMessage());
         }
     }
 }

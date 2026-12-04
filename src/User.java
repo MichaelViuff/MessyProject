@@ -1,24 +1,20 @@
 public class User
 {
-    public int id;
-    public String name;
-    public String address;
+    private static final int MAX_NAME_LENGTH = 100;
+
+    private int id;
+    private String name;
+    private String address;
 
     public User(String name, int id)
     {
         this.id = id;
-
-        if (name == null || name.length() > 100)
-        {
-            return;
-        }
-
-        this.name = name;
+        setName(name);
     }
 
     public void setName(String name)
     {
-        if (name == null || name.length() > 100)
+        if (name == null || name.length() > MAX_NAME_LENGTH)
         {
             return;
         }
@@ -56,5 +52,11 @@ public class User
         }
 
         return false;
+    }
+
+    @Override
+    public String toString()
+    {
+        return name + " (" + id + ")";
     }
 }
